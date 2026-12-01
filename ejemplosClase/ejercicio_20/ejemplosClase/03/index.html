@@ -1,11 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="main.css">
 </head>
+
 <body>
-    
+
+    <!-- template para los titulos -->
+    <template id="titulo">
+        <h2 class="titulo-fila"></h2>
+    </template>
+
+
+    <!-- template para crear tarjetas de persona -->
+    <template id="persona">
+        <div class="card container-personas">
+            <div class="card-body">
+                <span class="label">Nombre: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Edad: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Profesion: </span>
+                <span class="value"></span>
+            </div>
+        </div>
+    </template>
+
+    <!-- template para crear tarjetas de producto -->
+    <template id="producto">
+        <div class="card container-productos">
+            <div class="card-body">
+                <span class="label">Nombre: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Precio: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Categoria: </span>
+                <span class="value"></span>
+            </div>
+        </div>
+    </template>
+    <!-- template para crear tarjetas de mascota -->
+    <template id="mascota">
+        <div class="card container-mascotas">
+            <div class="card-body">
+                <span class="label">Nombre de la mascota: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Especie: </span>
+                <span class="value"></span>
+            </div>
+            <div class="card-body">
+                <span class="label">Edad: </span>
+                <span class="value"></span>
+            </div>
+        </div>
+    </template>
+    <main>
+        <header>
+            <h1>Listado</h1>
+        </header>
+        <output id="listado">
+
+        </output>
+    </main>
 </body>
+<script src="app4.js"></script>
+
 </html>

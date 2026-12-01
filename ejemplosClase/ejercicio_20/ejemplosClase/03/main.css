@@ -1,0 +1,102 @@
+/* Estilos generales para darle un respiro al diseño */
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* 
+         * EL CONTENEDOR PRINCIPAL (LA MAGIA DEL GRID)
+         * Se aplica al <output> donde se inyectan las tarjetas.
+         */
+#listado {
+    display: grid;
+    /* Crea columnas automáticas. Mínimo 280px de ancho, máximo 1 fracción (1fr) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    /* Sustituye al margin de las tarjetas */
+}
+
+/* Estilos de las tarjetas (Cards) */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Eliminado el margin: 10px; porque ahora el grid maneja el espacio con 'gap' */
+}
+
+/* Pequeño efecto visual para que parezca que hacen algo al pasar el ratón */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    /* Separa la etiqueta a la izquierda y el valor a la derecha */
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Quitamos el borde al último elemento para que quede más limpio */
+.card-body:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.value {
+    color: #718096;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* Ya no necesitas que los contenedores internos sean flex-column si no quieres, 
+           pero las clases siguen ahí por si las usas en JS */
+.container-personas,
+.container-productos {
+    /* Puedes añadir estilos específicos por tipo de tarjeta aquí si lo deseas */
+    /* Ejemplo: border-top: 4px solid #3b82f6; para diferenciar colores */
+    border-top: 4px solid #3b82f6;
+}
+
+.container-mascotas {
+    /* Puedes añadir estilos específicos por tipo de tarjeta aquí si lo deseas */
+    /* Ejemplo: border-top: 4px solid #3b82f6; para diferenciar colores */
+    border-top: 4px solid #3b82f6;
+}
+
+/* Regla para que el título rompa las columnas y ocupe toda la fila */
+.titulo-fila {
+    grid-column: 1 / -1;
+
+    /* Estilos visuales recomendados */
+    margin-top: 30px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ccc;
+    color: #2c3e50;
+    font-size: 1.5rem;
+    width: 100%;
+}
