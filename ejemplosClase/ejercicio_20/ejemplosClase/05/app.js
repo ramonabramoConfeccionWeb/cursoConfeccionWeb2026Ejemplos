@@ -30,7 +30,6 @@ btnAbrirAdd.addEventListener('click', () => {
 
 // este evento se ejecuta cuando se abre el dialogo para ver todos los productos
 btnAbrirTodos.addEventListener('click', () => {
-
     dialogoTodos.showModal();
 });
 
