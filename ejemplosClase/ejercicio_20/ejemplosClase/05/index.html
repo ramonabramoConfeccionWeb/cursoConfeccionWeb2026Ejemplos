@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1 class="titulo-principal">Gestor de Productos</h1>
+
+        <div class="acciones-principales">
+            <button id="btnAbrirAdd" class="btn btn-blue">
+                + Añadir producto
+            </button>
+            <button id="btnAbrirTodos" class="btn btn-green">
+                📄 Ver todos los productos
+            </button>
+        </div>
+
+        <section class="seccion-ultimo">
+            <h2 class="subtitulo">Último producto añadido</h2>
+            <div id="cajaUltimoProducto" class="tarjeta-producto">
+                <p class="mensaje-vacio">Aún no se han añadido productos.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Añadir Producto -->
+    <dialog id="dialogoAdd" class="modal">
+        <h2 class="modal-titulo">Nuevo Producto</h2>
+        <form method="dialog" id="formAdd">
+            <div class="form-group">
+                <label for="nombre">Nombre del producto</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="precio">Precio (€)</label>
+                    <input type="number" id="precio" name="precio" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="unidades">Unidades</label>
+                    <input type="number" id="unidades" name="unidades" min="1" step="1" required>
+                </div>
+            </div>
+            <div class="modal-acciones">
+                <button type="submit" value="cancelar" formnovalidate class="btn btn-gray">Cancelar</button>
+                <button type="submit" value="añadir" class="btn btn-blue">Añadir</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal Inventario -->
+    <dialog id="dialogoTodos" class="modal">
+        <h2 class="modal-titulo">Inventario de Productos</h2>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NOMBRE</th>
+                        <th>PRECIO</th>
+                        <th>UNIDADES</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyProductos">
+                    <!-- Filas inyectadas dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-acciones">
+            <button id="btnCerrarTodos" class="btn btn-dark">Cerrar</button>
+        </div>
+    </dialog>
+
+    <!-- Template para la tarjeta del último producto -->
+    <template id="templateUltimo">
+        <p class="detalle-item"><span class="label-italic">Nombre:</span> <span class="val-nombre"></span></p>
+        <p class="detalle-item"><span class="label-italic">Precio:</span> <span class="val-precio"></span></p>
+        <p class="detalle-item"><span class="label-italic">Unidades:</span> <span class="val-unidades"></span></p>
+        <hr>
+        <p class="total-calculado">Total Calculado: <span class="val-total"></span></p>
+    </template>
+
+    <!-- Template para la fila de la tabla del inventario -->
+    <template id="templateFila">
+        <tr>
+            <td class="td-nombre"></td>
+            <td class="td-precio"></td>
+            <td class="td-unidades"></td>
+            <td class="td-total text-bold"></td>
+        </tr>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
