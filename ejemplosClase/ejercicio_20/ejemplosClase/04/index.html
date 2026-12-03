@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <div>
+        <button type="button" id="btnAbrir">Abrir</button>
+    </div>
+
+
+    <dialog id="cuadro1">
+        <form method="dialog">
+            <div>
+                <label for="nombre">Nombre</label>
+                <input type="text" name="nombre" id="nombre">
+            </div>
+            <div>
+                <label for="peso">Peso</label>
+                <input type="number" name="peso" id="peso" min="0" max="10" step="1">
+            </div>
+            <div>
+                <button type="submit" value="enviar" id="btnEnviar">Enviar</button>
+                <button type="submit" value="cerrar" id="btnCerrar">Cerrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <output id="resultado">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Peso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template>
+                    <tr>
+                        <td id="tdnombre"></td>
+                        <td id="tdpeso"></td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+    </output>
+</body>
+<script src="app.js"></script>
+
+</html>

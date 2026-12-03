@@ -1,4 +1,9 @@
 
+/**
+ * he quitado el metodo obtenerFicha() de las clases que heredan de TarjetaBase
+ * solo coloca el metodo obtenerFicha() en la clase TarjetaBase
+ */
+
 const personas = [
     {
         nombre: 'Juan',
@@ -72,7 +77,7 @@ class TarjetaBase {
 }
 
 class Persona extends TarjetaBase {
-    constructor(nombre, edad, profesion, poblacion) {
+    constructor(nombre, edad, profesion) {
         // campos a mostrar en la ficha
         const campos = ['nombre', 'edad', 'profesion'];
 
